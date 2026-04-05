@@ -1,0 +1,8 @@
+---
+- intf: Ethernet0/1
+  desc: connected to user port 10
+
+
+- intf: Ethernet0/2
+  desc: connected to user port 11
+

@@ -1,0 +1,17 @@
+- name: SWITCH INTERFACE INFORMATION
+  hosts: cisco
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: "1010 RUN SHOW VERSION ON REMOTE DEVICE"
+      cisco.ios.ios_command:
+        commands: 
+          - show version
+          - show interface status
+          - show ip int brief
+      register: ver
+
+    - name: "1020 DISPLAY IOS VERSION"
+      debug:
+        var: ver["stdout_lines"][1]

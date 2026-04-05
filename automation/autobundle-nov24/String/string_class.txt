@@ -1,0 +1,174 @@
+C:\Users\khushnawaz.alam>python
+Python 3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+>>> device_intf = "Gigabitethernet"
+>>> device_intf = "Gigabitethernet0/1"
+>>> if device_intf.upper == "GIGABITEHERNET0/1":
+...     print("interface founf")
+... else:
+...     print("interface not found")
+...
+interface not found
+>>>
+>>>
+>>> if device_intf.upper == "GIGABITETHERNET0/1":
+...     print("interface founf")
+... else:
+...     print("interface not found")
+...
+interface not found
+>>>
+>>>
+>>>
+>>>
+>>> device_intf = "Gigabitethrnet"
+>>> if device_intf.upper == "GIGABITETHERNET0/1":
+...     print("interface founf")
+... else:
+...     print("interface not found")
+...
+interface not found
+>>>
+>>>
+>>>
+>>> if device_intf.upper == "GIGABITETHRNET0/1":
+...     print("interface founf")
+... else:
+...     print("interface not found")
+...
+interface not found
+>>> device_intf = "Gigabitethrnet0/1"
+>>> if device_intf.upper == "GIGABITETHRNET0/1":
+...     print("interface founf")
+... else:
+...     print("interface not found")
+...
+interface not found
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>> device_intf = "Gigabitethrnet0/1"
+>>> if device_intf.upper == "GIGABITETHRNET0/1":
+...     print("interface found")
+... else:
+...     print("interface not found")
+...
+interface not found
+>>>
+>>>
+>>>
+>>> ip = "100.20.10.10"
+>>> if ip.startswith("10.)
+  File "<python-input-30>", line 1
+    if ip.startswith("10.)
+                     ^
+SyntaxError: unterminated string literal (detected at line 1)
+>>> if ip.startswith("10.):
+  File "<python-input-31>", line 1
+    if ip.startswith("10.):
+                     ^
+SyntaxError: unterminated string literal (detected at line 1)
+>>> if ip.startswith("10."):
+...     print ("class A private ip")
+... else:
+...     print ("not a class A private ip")
+...
+not a class A private ip
+>>> if ip.startswith("10."):
+...     print ("class A private ip")
+... else:
+...     print ("not a class A private ip")
+...
+not a class A private ip
+>>>
+>>>
+>>>
+>>>
+>>> ip = "10.20.10.10"
+>>> if ip.startswith("10."):
+...     print ("class A private ip")
+... else:
+...     print ("not a class A private ip")
+...
+class A private ip
+>>>
+>>>
+>>> ip = "101.20.10.10"
+>>> if ip.startswith("10."):
+...     print ("class A private ip")
+... else:
+...     print ("not a class A private ip")
+...
+not a class A private ip
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>> if device_intf.upper == "GIGABITETHRNET0/1":
+...     print("interface found")
+... else:
+...     print("interface not found")
+...
+interface not found
+>>> device_intf = "Giga0/1"
+>>> if device_intf.upper == "GIGA0/1":
+...     print("interface found")
+... else:
+...     print("interface not found")
+...
+interface not found
+>>> if device_intf.upper() == "GIGA0/1":
+...     print("interface found")
+... else:
+...     print("interface not found")
+...
+interface found
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>> ip = "100.20.10.10"
+>>> if ip.startswith("10."):
+...     print ("class A private ip")
+... else:
+...     print ("not a class A private ip")
+...
+not a class A private ip
+>>> ip = "10.20.10.10"
+>>> if ip.startswith("10."):
+...     print ("class A private ip")
+... else:
+...     print ("not a class A private ip")
+...
+class A private ip
+>>>
+>>>
+>>>
+>>>
+>>> device_intf = "Giga0/1"
+>>> if device_intf.upper() == "GIGA0/1":
+...     print("interface found")
+... else:
+...     print("interface not found")
+...
+interface found
+>>>
+
+

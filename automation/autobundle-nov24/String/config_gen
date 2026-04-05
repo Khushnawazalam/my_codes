@@ -1,0 +1,19 @@
+while(True):
+    src_ip = input("enter source ip add:")
+    des_ip = input("enter destination ip:")
+#   traceroute ="traceroute {} source {}"
+#   config = traceroute.format(des_ip,src_ip)
+    config = f"traceroute {des_ip} source {src_ip}"
+    print(config)
+    choice = input("Do you want to ping (Yes/No):")
+    if choice.upper() == "YES" :
+        config1 = f"ping {des_ip} source {src_ip}"
+        print(config1)
+        choice1 = input("do you want to continue: Yes/no ")
+    if choice1.upper ()== "YES":
+        continue
+    else:
+        break
+
+
+

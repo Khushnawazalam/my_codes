@@ -1,0 +1,6 @@
+INTERFACE,IP_ADDRESS,STATUS,PROTO
+Ethernet0/0,unassigned,up,up
+Ethernet0/1,unassigned,up,up
+Ethernet0/2,unassigned,up,up
+Ethernet0/3,unassigned,up,up
+Vlan1,192.168.200.151,up,up

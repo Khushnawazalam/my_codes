@@ -1,0 +1,4 @@
+{% for data in device_data -%}
+vlan {{ data["vlan_id"]}}
+name {{ data.name}}
+{% endfor %}

@@ -1,0 +1,4 @@
+interface HundredGigE0/1/0/8
+description  description ##  To o_Mring  ##:SRv6
+router isis Mring_2609
+router isis Mring_2600 address-family ipv6 unicast metric 100

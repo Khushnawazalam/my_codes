@@ -1,0 +1,34 @@
+- name: SWITCH INTERFACE INFORMATION
+  hosts: switches
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: "1010 RUN SHOW VERSION ON REMOTE DEVICE"
+      cisco.ios.ios_command:
+        commands: 
+          # - show version
+          # - show interface status
+          - show ip int brief
+      register: output
+
+    - name: Convert to structured data
+      set_fact:
+        interfaces: "{{ output.stdout[0] | parse_cli_textfsm('/home/netg/.local/lib/python3.10/site-packages/ntc_templates/templates/cisco_ios_show_ip_interface_brief.textfsm') }}"
+    - name: Print structured data
+      debug:
+        var: interfaces
+
+    - name: Convert to CSV
+      set_fact:
+        csv_data: "{{ interfaces | interfaces_to_csv }}"
+
+    - name: Write CSV file
+      copy:
+        content: "{{ csv_data }}"
+        dest: interfaces.csv
+
+    - name: Write structured data to JSON file
+      copy:
+        content: "{{ interfaces | to_yaml }}"
+        dest: "/home/netg/devnet/ansible26/playbooks/interfaces.txt"

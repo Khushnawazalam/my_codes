@@ -1,0 +1,16 @@
+interface Gi0/1
+description Connected to Core switch
+speed 1000
+duplex 100MB-full
+interface Gi0/2
+description Connected to Primary Router
+speed 1000
+duplex Auto
+interface Gi0/3
+description Connected to Seconadry Router
+speed 1000
+duplex 1000MB-full
+interface Gi0/4
+description Connected to Server Router
+speed 1GBPS
+duplex 1GBPS-full

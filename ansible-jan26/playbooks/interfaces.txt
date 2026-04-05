@@ -1,0 +1,5 @@
+- {INTERFACE: Ethernet0/0, IP_ADDRESS: unassigned, PROTO: up, STATUS: up}
+- {INTERFACE: Ethernet0/1, IP_ADDRESS: unassigned, PROTO: up, STATUS: up}
+- {INTERFACE: Ethernet0/2, IP_ADDRESS: unassigned, PROTO: up, STATUS: up}
+- {INTERFACE: Ethernet0/3, IP_ADDRESS: unassigned, PROTO: up, STATUS: up}
+- {INTERFACE: Vlan1, IP_ADDRESS: 192.168.200.152, PROTO: up, STATUS: up}

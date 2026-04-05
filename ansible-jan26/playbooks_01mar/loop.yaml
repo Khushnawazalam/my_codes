@@ -1,0 +1,51 @@
+---
+# Covers looping concepts
+# What playbook is all about?
+
+- name: Play A
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    devices:
+      - R1
+      - R2
+      - R3
+
+  tasks:
+    - name: "10 MY TASK"
+      debug:
+        msg: Hello world for Ansible
+
+    - name: "20 MY LOOP TASK"
+      debug:
+        var: item
+      loop: "{{ devices }}"
+
+    - name: "30 MY with_item LOOP TASK"
+      debug:
+        var: item
+      with_items: "{{ devices }}"
+
+    - name: "40 MY LOOP TASK WITH DIRECT LIST"
+      debug:
+        var: item
+      with_items:
+        - SW1
+        - SW2
+        - SW3
+
+    - name: "50 WITH LOOP LIST"
+      debug:
+        var: item
+      loop:
+        - Fw1
+        - FW2
+        - FW3
+
+    - name: "60 WITH LOOP LIST"
+      debug:
+        var: item
+      loop: [ "FW1", "FW2", "FW3"]
+
+

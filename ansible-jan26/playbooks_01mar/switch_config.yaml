@@ -1,0 +1,27 @@
+- name: SWITCH INTERFACE INFORMATION
+  hosts: cisco
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: "1010 PRE-CHECK"
+      import_tasks: tasks/check.yaml
+      register: ver
+
+    - name: "1020 DISPLAY PRE-CHECK"
+      debug:
+        var: ver["stdout_lines"][1]
+
+    - name: "1030 CONFIG SWITCH INTERFACE AND DESCRIPTION"
+      cisco.ios.ios_config:
+        lines:
+          - description test NETWORK AUTOMATION
+        parents: interface Et0/1
+
+    - name: "1040 POST CHECK"
+      import_tasks: tasks/check.yaml
+      register: ver
+
+    - name: "1050 DISPLAY POST CHECK"
+      debug:
+        var: ver["stdout_lines"][1]

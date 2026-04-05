@@ -1,0 +1,18 @@
+<row-0>
+  <intf>ge0/10</intf>
+  <desc>connected to user port 10</desc>
+  <speed>1000</speed>
+  <duplex>full</duplex>
+</row-0>
+<row-1>
+  <intf>ge0/11</intf>
+  <desc>connected to user port 11</desc>
+  <speed>1000</speed>
+  <duplex>full</duplex>
+</row-1>
+<row-2>
+  <intf>ge0/12</intf>
+  <desc>connected to user port 12</desc>
+  <speed>1000</speed>
+  <duplex>full</duplex>
+</row-2>

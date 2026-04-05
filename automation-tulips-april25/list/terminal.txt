@@ -1,0 +1,222 @@
+netg@DESKTOP-EBH0I8A:~/devnet$ python3
+Python 3.10.12 (main, Jul 29 2024, 16:56:48) [GCC 11.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> 
+>>> 
+>>> device_list = []
+>>> 
+>>> type(device_list)
+<class 'list'>
+>>> 
+>>> device_list = ["sw1", "sw2", "sw3", "sw4"]
+>>> 
+>>> print(device_list)
+['sw1', 'sw2', 'sw3', 'sw4']
+>>> 
+>>> device_info = ["router", "cisco", 17.5, 10]
+>>> 
+>>> device_info
+['router', 'cisco', 17.5, 10]
+>>> device_list[0]
+'sw1'
+>>> device_list[1]
+'sw2'
+>>> device_list[3]
+'sw4'
+>>> device_list[2]
+'sw3'
+>>> device_list[3]
+'sw4'
+>>> device_list[4]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+IndexError: list index out of range
+>>> 
+>>> 
+>>> device_list[-1]
+'sw4'
+>>> device_list[-2]
+'sw3'
+>>> device_list[-3]
+'sw2'
+>>> device_list[-4]
+'sw1'
+>>> device_list[-5]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+IndexError: list index out of range
+>>> 
+>>> device_list[0:2]
+['sw1', 'sw2']
+>>> 
+>>> dir(list)
+['__add__', '__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__gt__', '__hash__', '__iadd__', '__imul__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__rmul__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'append', 'clear', 'copy', 'count', 'extend', 'index', 'insert', 'pop', 'remove', 'reverse', 'sort']
+>>> 
+>>> help(list.index)
+
+>>> 
+>>> 
+>>> 
+>>> device = "Ruouter"
+>>> 
+>>> device[0]
+'R'
+>>> 
+>>> device[0] = "r"
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'str' object does not support item assignment
+>>> 
+>>> 
+>>> device_info = ["router", "cisco", 17.5, 10]
+>>> 
+>>> device_info[0]
+'router'
+>>> 
+>>> device_info[0] = "sw"
+>>> 
+>>> 
+>>> device_info
+['sw', 'cisco', 17.5, 10]
+>>> 
+>>> device_info = ("router", "cisco", 17.5, 10)
+>>> 
+>>> device_info
+('router', 'cisco', 17.5, 10)
+>>> 
+>>> device_info[0] = "sw"
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'tuple' object does not support item assignment
+>>> 
+>>> 
+>>> device_info[0]
+'router'
+>>> device_info[1]
+'cisco'
+>>> device_info[2]
+17.5
+>>> 
+>>> data = '"router", "cisco", 17.5, 10'
+>>> 
+>>> 
+>>> data[0]
+'"'
+>>> data[1]
+'r'
+>>> data[2]
+'o'
+>>> data[3]
+'u'
+>>> data[4]
+'t'
+>>> data[5]
+'e'
+>>> data[6]
+'r'
+>>> data[7]
+'"'
+>>> data[8]
+','
+>>> 
+>>> 
+>>> device_info
+('router', 'cisco', 17.5, 10)
+>>> 
+>>> 
+>>> 
+>>> device_info = list(device_info)
+>>> 
+>>> device_info
+['router', 'cisco', 17.5, 10]
+>>> 
+>>> 
+>>> device_info[0:3]
+['router', 'cisco', 17.5]
+>>> 
+>>> 
+>>> 
+>>> for item in device_info:
+...     print(item)
+... 
+router
+cisco
+17.5
+10
+>>> for yogesh in device_info:
+...     print(yogesh)
+... 
+router
+cisco
+17.5
+10
+>>> device_info = [ ['router', 'cisco', 17.5], ['sw', 'juniper', 10.5] ]
+>>> 
+>>> 
+>>> device_info[0]
+['router', 'cisco', 17.5]
+>>> 
+>>> device_info[1]
+['sw', 'juniper', 10.5]
+>>> 
+>>> device_info[1][1]
+'juniper'
+>>> 
+>>> device_info = [ ['router', 'cisco', 17.5], ['sw', 'juniper', 10.5] ]
+>>> 
+>>> device_info[0]
+['router', 'cisco', 17.5]
+>>> 
+>>> device_info[1]
+['sw', 'juniper', 10.5]
+>>> device_info[1][1]
+'juniper'
+>>> 
+>>> device_info = [ ['router', 'cisco', 17.5], ['sw', 'juniper', 10.5], ['fw', 'pa', 10], ['lb', 'f5', 11] ]
+>>> 
+>>> device_info[2][2]
+10
+>>> 
+>>> device_info = [[ ['router', 'cisco', 17.5], ['sw', 'juniper', 10.5], ['fw', 'pa', 10], ['lb', 'f5', 11] ]]
+>>> 
+>>> device_info[0][2][2]
+10
+>>> 
+>>> device_info = [[ ['router', 'cisco', 17.5], ['sw', 'juniper',["sw1", "sw2", "sw3", "sw4"], 10.5], ['fw', 'pa', 10], ['lb', 'f5
+', 11] ]]
+>>> 
+>>> 
+>>> 
+>>> 
+>>> device_info = [[ ['router', 'cisco', 17.5], ['sw', 'juniper',["sw1", "sw2", "sw3", "sw4"], 10.5], ['fw', 'pa', 10], ['lb', 'f5', 11] ]]
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> device_info[0][1][2][2]
+'sw3'
+>>> 
+>>> device_info[0][1][2]
+['sw1', 'sw2', 'sw3', 'sw4']
+>>> device_info[0]
+[['router', 'cisco', 17.5], ['sw', 'juniper', ['sw1', 'sw2', 'sw3', 'sw4'], 10.5], ['fw', 'pa', 10], ['lb', 'f5', 11]]
+>>> 
+>>> device_info[0][1]
+['sw', 'juniper', ['sw1', 'sw2', 'sw3', 'sw4'], 10.5]
+>>> 
+>>> device_info[0][1][2]
+['sw1', 'sw2', 'sw3', 'sw4']
+>>> 
+>>> device_info[0][1][2][2]
+'sw3'
+>>> 
+>>> 
+>>> device_info[0][1][2][2:4]
+['sw3', 'sw4']
+>>> 
+>>> 
+>>> 
+>>>

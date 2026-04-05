@@ -1,0 +1,5 @@
+---
+intf: Ethernet0/1 
+desc: Connected to backbone switch testing inventory based automation
+# speed: 10
+duplex: full

@@ -1,0 +1,10 @@
+while(True):
+  ip = input("Your IP Address:")
+  if ip.startswith("10."):
+   print("Class A Private IP address")
+  elif ip.startswith("172.") and float(ip[4:7]) >=16. and float(ip[4:7]) <=31.:
+   print("class C Private ip address")
+  elif ip.startswith("192.168"):
+   print("class C Private IP add ress")
+  else:
+   print("Not A Private ip address")

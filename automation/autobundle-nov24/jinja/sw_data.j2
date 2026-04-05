@@ -1,0 +1,7 @@
+{% for item in data_list -%}
+
+interface {{item["intf"]}}
+description {{item["desc"]}}
+speed {{item["speed"]}}
+duplex {{item["duplex"]}}
+{% endfor %}

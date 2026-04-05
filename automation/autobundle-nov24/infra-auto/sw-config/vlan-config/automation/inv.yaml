@@ -1,0 +1,5 @@
+device_type: "cisco_ios"
+host: "192.168.29.166"
+hostname: "sw1"
+username: netg
+password: netg

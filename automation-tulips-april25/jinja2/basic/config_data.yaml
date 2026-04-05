@@ -1,0 +1,5 @@
+---
+intf: Gi0/1
+desc: Connected to Core switch
+speed: 1000
+duplex: 100MB-full

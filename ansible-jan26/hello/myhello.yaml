@@ -1,0 +1,25 @@
+- name: Play A
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: "task 1"
+      debug:
+        msg: Hello world for Ansible
+
+    - name: task 2
+      debug:
+        msg: "Testing Task 2"
+
+- name: Play B
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: task 10
+      debug:
+        msg: Hello world for Ansible
+
+    - name: task 20
+      debug:
+        msg: Testing Task 2

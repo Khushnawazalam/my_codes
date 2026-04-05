@@ -1,0 +1,6 @@
+aws_region = "ap-south-1"
+ami_id     = "ami-0b09627181c8d5778"
+instance_type = "t2.micro"
+instance_name = "web-server-3"
+access_key    = "AKIAYUPU4OJHGM46IZFU"
+secret_key    = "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"

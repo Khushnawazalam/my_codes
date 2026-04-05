@@ -1,0 +1,25 @@
+
+hostname R3
+ip domain name netg.com
+enable password netg
+username netg privilege 15 password 0 netg
+
+interface fa0/0
+ ip address 192.168.200.203 255.255.255.0 # whatever suitable
+ no shut
+!
+line vty 0 4
+ password netg
+ login local
+ transport input all
+!
+crypto key generate rsa modulus 1024
+
+#################### WSL Commands ###########################
+apt-get update
+apt-get install python -y
+apt-get install build-essential libssl-dev libffi-dev -y
+apt-get install python-pip -y
+
+pip install cryptography
+pip install netmiko

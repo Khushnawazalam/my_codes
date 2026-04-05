@@ -1,0 +1,7 @@
+---
+- vlan_id: 10
+  name: sales
+- vlan_id: 20
+  name: mkt
+- vlan_id: 30
+  name: fin

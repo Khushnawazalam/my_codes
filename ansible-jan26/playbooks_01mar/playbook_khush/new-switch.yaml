@@ -1,0 +1,35 @@
+- name : SWITCH INTERFACE INFORMATION
+  hosts: cisco
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: 'Extract Uptime only'
+      set_fact:
+        # switch_uptime: "{{ output.stdout[0] | regex_search('uptime is (.+)', '\\1') | first }}"
+
+    - name: Display Uptime
+      debug:
+        msg: "The uptime is: {{ switch_uptime }}"
+
+  #   - name: "10 PRINTING ANSIBLE HOST"
+  #     debug:
+  #       msg: "ip {{ansible_host}}"
+  
+  #   - name : "20 PRINTING ANSIBLE USER"
+  #     debug:
+  #       msg : "{{ansible_user}}"
+
+  #   - name : "30 PRINTING ANSIBLE PASSWORD"
+  #     debug:
+  #       msg : "{{ansible_password}}"
+      
+    # - name : "40 GET DEVICE INFOR"
+    #   ios_command:
+    #     commands: show version
+    #   register: output      
+    # - name : DEBUG TO PRINT output
+    #   debug:
+    #     # var: output
+    #     var: output["stdout_lines"][]
+  

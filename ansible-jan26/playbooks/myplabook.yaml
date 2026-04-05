@@ -1,0 +1,22 @@
+- name: Generate hostname
+  hosts: localhost
+  gather_facts: no
+
+  vars:
+    site_name: netg
+    device_name: india
+
+  tasks:
+    - name: Create hostname
+      debug:
+        msg: "{{ device_name | generate_hostname(site_name) }}"
+
+    - name: "1010 MY CUSTOM MODULE"
+      myhostnamegen:
+        site_name: "del"
+        device_name: "switch1"
+      register: newdevicename
+    
+    - name: "Print"
+      debug:
+        var: newdevicename

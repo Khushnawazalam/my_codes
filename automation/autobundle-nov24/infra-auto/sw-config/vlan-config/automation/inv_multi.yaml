@@ -1,0 +1,17 @@
+- device_type: "cisco_ios"
+  host: "192.168.29.166"
+  hostname: "SW1"
+  username: netg
+  password: netg
+
+- device_type: "cisco_ios"
+  host: "192.168.29.121"
+  hostname: "SW2"
+  username: netg
+  password: netg
+
+- device_type: "cisco_ios"
+  host: "192.168.29.76"
+  hostname: "SW3"
+  username: netg
+  password: netg

@@ -1,0 +1,478 @@
+netg@DESKTOP-EBH0I8A:~/devnet$ python3
+Python 3.10.12 (main, Jul 29 2024, 16:56:48) [GCC 11.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> 
+>>> data_list = [1,2,3,4,4,5,5,6]
+>>> 
+>>> data_list
+[1, 2, 3, 4, 4, 5, 5, 6]
+>>> 
+>>> set(data_list)
+{1, 2, 3, 4, 5, 6}
+>>> 
+>>> 
+>>> data_set = {10,20,30,40}
+>>> 
+>>> data_set[0]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'set' object is not subscriptable
+>>> 
+>>> data_set
+{40, 10, 20, 30}
+>>> 
+>>> data_set[1]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'set' object is not subscriptable
+>>> 
+>>> dir(set)
+['__and__', '__class__', '__class_getitem__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__iand__', '__init__', '__init_subclass__', '__ior__', '__isub__', '__iter__', '__ixor__', '__le__', '__len__', '__lt__', '__ne__', '__new__', '__or__', '__rand__', '__reduce__', '__reduce_ex__', '__repr__', '__ror__', '__rsub__', '__rxor__', '__setattr__', '__sizeof__', '__str__', '__sub__', '__subclasshook__', '__xor__', 'add', 'clear', 'copy', 'difference', 'difference_update', 'discard', 'intersection', 'intersection_update', 'isdisjoint', 'issubset', 'issuperset', 'pop', 'remove', 'symmetric_difference', 'symmetric_difference_update', 'union', 'update']
+>>> 
+>>> for item in data_set:
+...     print("print")
+... 
+print
+print
+print
+print
+>>> for item in data_set:
+...     print("item")
+... 
+item
+item
+item
+item
+>>> 
+>>>     print(item)
+  File "<stdin>", line 1
+    print(item)
+IndentationError: unexpected indent
+>>> 
+>>> 
+>>> for item in data_set:
+...     print(item)
+... 
+40
+10
+20
+30
+>>> for item in data_set:
+...     print(item)
+... 
+40
+10
+20
+30
+>>> 
+>>> data_set.add(50)
+>>> 
+>>> data_set
+{40, 10, 50, 20, 30}
+>>> 
+>>> dir(set)
+['__and__', '__class__', '__class_getitem__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__iand__', '__init__', '__init_subclass__', '__ior__', '__isub__', '__iter__', '__ixor__', '__le__', '__len__', '__lt__', '__ne__', '__new__', '__or__', '__rand__', '__reduce__', '__reduce_ex__', '__repr__', '__ror__', '__rsub__', '__rxor__', '__setattr__', '__sizeof__', '__str__', '__sub__', '__subclasshook__', '__xor__', 'add', 'clear', 'copy', 'difference', 'difference_update', 'discard', 'intersection', 'intersection_update', 'isdisjoint', 'issubset', 'issuperset', 'pop', 'remove', 'symmetric_difference', 'symmetric_difference_update', 'union', 'update']
+>>> 
+>>> 
+>>> 
+>>> data_list = [1,2,3,4,4,5,5,6]
+>>> 
+>>> data_set = set(data_list)
+>>> 
+>>> data_set
+{1, 2, 3, 4, 5, 6}
+>>> 
+>>> data_list = list(data_Set)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'data_Set' is not defined. Did you mean: 'data_set'?
+>>> 
+>>> data_list = list(data_set)
+>>> 
+>>> data_list
+[1, 2, 3, 4, 5, 6]
+>>> 
+>>> 
+>>> data_list = [1,2,3,4,4,5,5,6]
+>>> 
+>>> data_list = list(set(data_list))
+>>> 
+>>> data_list
+[1, 2, 3, 4, 5, 6]
+>>> 
+>>> dir(list)
+['__add__', '__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__gt__', '__hash__', '__iadd__', '__imul__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__rmul__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'append', 'clear', 'copy', 'count', 'extend', 'index', 'insert', 'pop', 'remove', 'reverse', 'sort']
+>>> 
+>>> 
+>>> 
+>>> intf_data = { "intf": "Gig0/1", "bandwidth": 1000, "speed": 1000, "duplex": "full"}
+>>> 
+>>> type(intf_data)
+<class 'dict'>
+>>> 
+>>> intf_data["bandwidth"]
+1000
+>>> 
+>>> 
+>>> intf_data["duplex"]
+'full'
+>>> 
+>>> for key, value in intf_data.item():
+...     print(key, value)
+... 
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'dict' object has no attribute 'item'. Did you mean: 'items'?
+>>> 
+>>> for key, value in intf_data.items():
+...     print(key, value)
+... 
+intf Gig0/1
+bandwidth 1000
+speed 1000
+duplex full
+>>> 
+>>> intf_data.items()
+dict_items([('intf', 'Gig0/1'), ('bandwidth', 1000), ('speed', 1000), ('duplex', 'full')])
+>>> 
+>>> list(intf_data.items())
+[('intf', 'Gig0/1'), ('bandwidth', 1000), ('speed', 1000), ('duplex', 'full')]
+>>> 
+>>> 
+>>> 
+>>> intf_data = { "intf": "Gig0/1", "bandwidth": 1000, "speed": 1000, "duplex": "full"}
+>>> 
+>>> list(intf_data.items())
+[('intf', 'Gig0/1'), ('bandwidth', 1000), ('speed', 1000), ('duplex', 'full')]
+>>> 
+>>> dir(dict)
+['__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__ior__', '__iter__', '__le__', '__len__', '__lt__', '__ne__', '__new__', '__or__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__ror__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'clear', 'copy', 'fromkeys', 'get', 'items', 'keys', 'pop', 'popitem', 'setdefault', 'update', 'values']
+>>> 
+>>> for key, value in intf_data.items():
+... 
+KeyboardInterrupt
+>>> 
+>>> list(intf_data.items())
+[('intf', 'Gig0/1'), ('bandwidth', 1000), ('speed', 1000), ('duplex', 'full')]
+>>> 
+>>> list(intf_data.items())[0]
+('intf', 'Gig0/1')
+>>> 
+>>> list(intf_data.items())[1]
+('bandwidth', 1000)
+>>> list(intf_data.items())[2]
+('speed', 1000)
+>>> list(intf_data.items())[3]
+('duplex', 'full')
+>>> 
+>>> 
+>>> list(intf_data.items())[0][0]
+'intf'
+>>> 
+>>> list(intf_data.items())[0][1]
+'Gig0/1'
+>>> 
+>>> 
+>>> 
+>>> 
+>>> for k , v in intf_data.items():
+...     print(k, v)
+... 
+intf Gig0/1
+bandwidth 1000
+speed 1000
+duplex full
+>>> 
+>>> 
+>>> 
+>>> 
+>>> intf_data = { "intf": "Gig0/1", "bandwidth": 1000, "speed": 1000, "duplex": "full"}
+>>> 
+>>> list(intf_data.items())
+[('intf', 'Gig0/1'), ('bandwidth', 1000), ('speed', 1000), ('duplex', 'full')]
+>>> 
+>>> 
+>>> for k , v in intf_data.items():
+...     print(k, v)
+... 
+intf Gig0/1
+bandwidth 1000
+speed 1000
+duplex full
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> for k , v in [('intf', 'Gig0/1'), ('bandwidth', 1000), ('speed', 1000), ('duplex', 'full')]:
+...     print(k, v)
+... 
+intf Gig0/1
+bandwidth 1000
+speed 1000
+duplex full
+>>> 
+>>> 
+>>> intf_data = { "intf": "Gig0/1", "bandwidth": 1000, "speed": 1000, "duplex": "full"}
+>>> 
+>>> 
+>>> 
+>>> data = {"devices": { "intf": "Gig0/1", "bandwidth": 1000, "speed": 1000, "duplex": "full"}}
+>>> 
+>>> data["devices"]
+{'intf': 'Gig0/1', 'bandwidth': 1000, 'speed': 1000, 'duplex': 'full'}
+>>> 
+>>> 
+>>> data["devices"]["duplex"]
+'full'
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> dict_data = {
+...     "data1": "This is the second class for dictionary",
+...     "data2": ["k", "v", 10, [ {"a": "a1"}, {"b": "b22"}, {"c": "c1"}], 200, 20.3],
+...     "data3": {"key1": "Hello world 1",
+...               "key2": ["Ravi", "Prince", 10, [ {"a": "a1"}, [{"b": "b22"}, {"c": [1,2,3,4]}]], 200, 20.3],
+...               "key3": "Hello world 3",
+...               },
+...     "data4": [ {"a": "a1"}, {"b": {"key1": "Hello world 1",
+...               "key2": ["Ravi", "Prince", 10, [ {"a": "a1"}, [{"b": [ {"a": "a111"}, {"b": "b22"}, {"c": "c1"}]}, {"c": [1,2,3,4]}]], 2000, 20.3],
+...               "key3": "Hello world 4",
+...               }}, {"c": "c1"}],
+... }
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> dict_data["data4"]
+[{'a': 'a1'}, {'b': {'key1': 'Hello world 1', 'key2': ['Ravi', 'Prince', 10, [{'a': 'a1'}, [{'b': [{'a': 'a111'}, {'b': 'b22'}, {'c': 'c1'}]}, {'c': [1, 2, 3, 4]}]], 2000, 20.3], 'key3': 'Hello world 4'}}, {'c': 'c1'}]
+>>> 
+>>> dict_data["data4"][0]
+{'a': 'a1'}
+>>> 
+>>> dict_data["data4"][1]
+{'b': {'key1': 'Hello world 1', 'key2': ['Ravi', 'Prince', 10, [{'a': 'a1'}, [{'b': [{'a': 'a111'}, {'b': 'b22'}, {'c': 'c1'}]}, {'c': [1, 2, 3, 4]}]], 2000, 20.3], 'key3': 'Hello world 4'}}
+>>> 
+>>> dict_data["data4"][1]["b"]
+{'key1': 'Hello world 1', 'key2': ['Ravi', 'Prince', 10, [{'a': 'a1'}, [{'b': [{'a': 'a111'}, {'b': 'b22'}, {'c': 'c1'}]}, {'c': [1, 2, 3, 4]}]], 2000, 20.3], 'key3': 'Hello world 4'}
+>>> 
+>>> dict_data["data4"][1]["b"]["k1"]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+KeyError: 'k1'
+>>> dict_data["data4"][1]["b"]["key1"]
+'Hello world 1'
+>>> 
+>>> dict_data["data4"][1]["b"]["key2"]
+['Ravi', 'Prince', 10, [{'a': 'a1'}, [{'b': [{'a': 'a111'}, {'b': 'b22'}, {'c': 'c1'}]}, {'c': [1, 2, 3, 4]}]], 2000, 20.3]
+>>> 
+>>> dict_data["data4"][1]["b"]["key2"][0]
+'Ravi'
+>>> dict_data["data4"][1]["b"]["key2"][1]
+'Prince'
+>>> dict_data["data4"][1]["b"]["key2"][2]
+10
+>>> dict_data["data4"][1]["b"]["key2"][3]
+[{'a': 'a1'}, [{'b': [{'a': 'a111'}, {'b': 'b22'}, {'c': 'c1'}]}, {'c': [1, 2, 3, 4]}]]
+>>> 
+>>> dict_data["data4"][1]["b"]["key2"][3][0]
+{'a': 'a1'}
+>>> dict_data["data4"][1]["b"]["key2"][3][1]
+[{'b': [{'a': 'a111'}, {'b': 'b22'}, {'c': 'c1'}]}, {'c': [1, 2, 3, 4]}]
+>>> 
+>>> dict_data["data4"][1]["b"]["key2"][3][1][0]
+{'b': [{'a': 'a111'}, {'b': 'b22'}, {'c': 'c1'}]}
+>>> 
+>>> dict_data["data4"][1]["b"]["key2"][3][1][0]["b"]
+[{'a': 'a111'}, {'b': 'b22'}, {'c': 'c1'}]
+>>> 
+>>> dict_data["data4"][1]["b"]["key2"][3][1][0]["b"][0]
+{'a': 'a111'}
+>>> 
+>>> dict_data["data4"][1]["b"]["key2"][3][1][0]["b"][0]["a"]
+'a111'
+>>> 
+>>> 
+>>> 
+>>> dir(dict)
+['__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__ior__', '__iter__', '__le__', '__len__', '__lt__', '__ne__', '__new__', '__or__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__ror__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'clear', 'copy', 'fromkeys', 'get', 'items', 'keys', 'pop', 'popitem', 'setdefault', 'update', 'values']
+>>> intf_data = { "intf": "Gig0/1", "bandwidth": [('intf', 'Gig0/1'), ('bandwidth', 500), ('speed', 1000), ('duplex', 'full')], "speed": 1000, "duplex": "full"}}
+  File "<stdin>", line 1
+    intf_data = { "intf": "Gig0/1", "bandwidth": [('intf', 'Gig0/1'), ('bandwidth', 500), ('speed', 1000), ('duplex', 'full')], "speed": 1000, "duplex": "full"}}
+                                                                                                                                                                ^
+SyntaxError: unmatched '}'
+>>> 
+>>> intf_data = { "intf": "Gig0/1", "bandwidth": [('intf', 'Gig0/1'), ('bandwidth', 500), ('speed', 1000), ('duplex', 'full')], "speed": 1000, "duplex": "full"}
+>>> 
+>>> 
+>>> 
+>>> 
+>>> intf_data
+{'intf': 'Gig0/1', 'bandwidth': [('intf', 'Gig0/1'), ('bandwidth', 500), ('speed', 1000), ('duplex', 'full')], 'speed': 1000, 'duplex': 'full'}
+>>> 
+>>> 
+>>> intf_data.keys()
+dict_keys(['intf', 'bandwidth', 'speed', 'duplex'])
+>>> 
+>>> intf["intf"]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'intf' is not defined. Did you mean: 'int'?
+>>> intf_data["intf"]
+'Gig0/1'
+>>> 
+>>> intf_data["bandwidth"]
+[('intf', 'Gig0/1'), ('bandwidth', 500), ('speed', 1000), ('duplex', 'full')]
+>>> 
+>>> 
+>>> 
+>>> intf_data.keys()
+dict_keys(['intf', 'bandwidth', 'speed', 'duplex'])
+>>> 
+>>> 
+>>> intf_data.values()
+dict_values(['Gig0/1', [('intf', 'Gig0/1'), ('bandwidth', 500), ('speed', 1000), ('duplex', 'full')], 1000, 'full'])
+>>> 
+>>> 
+>>> 
+>>> intf_data.items()
+dict_items([('intf', 'Gig0/1'), ('bandwidth', [('intf', 'Gig0/1'), ('bandwidth', 500), ('speed', 1000), ('duplex', 'full')]), ('speed', 1000), ('duplex', 'full')])
+>>> 
+>>> 
+>>> intf_data.keys()
+dict_keys(['intf', 'bandwidth', 'speed', 'duplex'])
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> dict_data = {
+...     "data1": "This is the second class for dictionary",
+...     "data2": ["k", "v", 10, [ {"a": "a1"}, {"b": "b22"}, {"c": "c1"}], 200, 20.3],
+...     "data3": {"key1": "Hello world 1",
+...               "key2": ["Ravi", "Prince", 10, [ {"a": "a1"}, [{"b": "b22"}, {"c": [1,2,3,4]}]], 200, 20.3],
+...               "key3": "Hello world 3",
+...               },
+...     "data4": [ {"a": "a1"}, {"b": {"key1": "Hello world 1",
+...               "key2": ["Ravi", "Prince", 10, [ {"a": "a1"}, [{"b": [ {"a": "a111"}, {"b": "b22"}, {"c": "c1"}]}, {"c": [1,2,3,4]}]], 2000, 20.3],
+...               "key3": "Hello world 4",
+...               }}, {"c": "c1"}],
+... }
+>>> 
+>>> dict_data.keys()
+dict_keys(['data1', 'data2', 'data3', 'data4'])
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> dict_data.keys()
+dict_keys(['data1', 'data2', 'data3', 'data4'])
+>>> 
+>>> dict_data["data3"]
+{'key1': 'Hello world 1', 'key2': ['Ravi', 'Prince', 10, [{'a': 'a1'}, [{'b': 'b22'}, {'c': [1, 2, 3, 4]}]], 200, 20.3], 'key3': 'Hello world 3'}
+>>> 
+>>> dict_data["data3"].keys()
+dict_keys(['key1', 'key2', 'key3'])
+>>> 
+>>> dict_data["data3"]["key2"]
+['Ravi', 'Prince', 10, [{'a': 'a1'}, [{'b': 'b22'}, {'c': [1, 2, 3, 4]}]], 200, 20.3]
+>>> 
+>>> 
+>>> dict_data["data3"]["key2"].keys()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'list' object has no attribute 'keys'
+>>> 
+>>> dict_data["data3"]["key2"][0]
+'Ravi'
+>>> dict_data["data3"]["key2"][1]
+'Prince'
+>>> dict_data["data3"]["key2"][2]
+10
+>>> dict_data["data3"]["key2"][3]
+[{'a': 'a1'}, [{'b': 'b22'}, {'c': [1, 2, 3, 4]}]]
+>>> 
+>>> dict_data["data3"]["key2"][3][0]
+{'a': 'a1'}
+>>> 
+>>> dict_data["data3"]["key2"][3][0].keys()
+dict_keys(['a'])
+>>> 
+>>> dict_data["data3"]["key2"][3][0].values()
+dict_values(['a1'])
+>>> 
+>>> 
+>>> 
+>>> dir(dict)
+['__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__ior__', '__iter__', '__le__', '__len__', '__lt__', '__ne__', '__new__', '__or__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__ror__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'clear', 'copy', 'fromkeys', 'get', 'items', 'keys', 'pop', 'popitem', 'setdefault', 'update', 'values']
+>>> 
+>>> 
+>>> 
+>>> intf_data = { "intf": "Gig0/1", "bandwidth": 1000, "speed": 1000, "duplex": "full"}
+>>> 
+>>> 
+>>> intf_data["intf"]
+'Gig0/1'
+>>> 
+>>> intf_data["interface"]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+KeyError: 'interface'
+>>> 
+>>> 
+>>> intf_data.get("intf")
+'Gig0/1'
+>>> 
+>>> intf_data.get("interface")
+>>> 
+>>> 
+>>> intf_data.get("interface", "Value not found")
+'Value not found'
+>>> 
+>>> 
+>>> intf_data.get("intf", "Value not found")
+'Gig0/1'
+>>> 
+>>> intf_data.get("interface", "Value not found")
+'Value not found'
+>>> 
+>>> 
+>>> 
+>>> 
+>>> intf_data = { "intf": "Gig0/1", "bandwidth": 1000, "speed": 1000, "duplex": "full"}
+>>> 
+>>> intf_data["intf"]
+'Gig0/1'
+>>> 
+>>> intf_data["desc"]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+KeyError: 'desc'
+>>> 
+>>> 
+>>> intf_data.get("intf")
+'Gig0/1'
+>>> 
+>>> intf_data["intf"]
+'Gig0/1'
+>>> 
+>>> intf_data.get("interface", "KEY NOT FOUND")
+'KEY NOT FOUND'
+>>> 
+>>> 

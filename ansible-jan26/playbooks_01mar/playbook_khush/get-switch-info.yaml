@@ -1,0 +1,24 @@
+- name: Play A
+  hosts: cisco, juniper  # "{{ myvar }}" # all # sw1, sw3 # juniper, cisco
+  gather_facts: false
+
+  tasks:
+    - name: "10 PRINTING ANSIBLE HOSTS"
+      debug:
+        msg: "{{ ansible_host }}"
+
+    - name: "20 PRINTING ANSIBLE HOST NAME"
+      debug:
+        msg: "{{ inventory_hostname }}"
+
+    - name: "30 PRINTING INVENTORY VAR YOUR VAR"
+      debug:
+        msg: "{{ yourvar }}"
+
+    # - name: "40 PRINTING INVENTORY VAR YOUR VAR"
+    #   debug:
+    #     msg: "{{ ourvar }}"
+
+    # - name: "50 PRINTING INVENTORY ALL VAR"
+    #   debug:
+    #     msg: "{{ allvar }}"

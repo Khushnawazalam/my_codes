@@ -1,0 +1,429 @@
+netg@DESKTOP-EBH0I8A:~/devnet$ python3
+Python 3.10.12 (main, Jul 29 2024, 16:56:48) [GCC 11.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> box = "Sugar"
+>>> 
+>>> dir(str)
+['__add__', '__class__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getnewargs__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mod__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__rmod__', '__rmul__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'capitalize', 'casefold', 'center', 'count', 'encode', 'endswith', 'expandtabs', 'find', 'format', 'format_map', 'index', 'isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper', 'join', 'ljust', 'lower', 'lstrip', 'maketrans', 'partition', 'removeprefix', 'removesuffix', 'replace', 'rfind', 'rindex', 'rjust', 'rpartition', 'rsplit', 'rstrip', 'split', 'splitlines', 'startswith', 'strip', 'swapcase', 'title', 'translate', 'upper', 'zfill']
+>>> 
+>>> dir(list)
+['__add__', '__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__gt__', '__hash__', '__iadd__', '__imul__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__rmul__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'append', 'clear', 'copy', 'count', 'extend', 'index', 'insert', 'pop', 'remove', 'reverse', 'sort']
+>>> 
+>>> dir(dict)
+['__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__ior__', '__iter__', '__le__', '__len__', '__lt__', '__ne__', '__new__', '__or__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__ror__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'clear', 'copy', 'fromkeys', 'get', 'items', 'keys', 'pop', 'popitem', 'setdefault', 'update', 'values']
+>>> 
+>>> type(box)
+<class 'str'>
+>>> 
+>>> data = [1,2,3]
+>>> 
+>>> type(data)
+<class 'list'>
+>>> 
+>>> data1 = { "a": 1}
+>>> 
+>>> type(data1)
+<class 'dict'>
+>>> 
+>>> print(box)
+Sugar
+>>> 
+>>> print(data)
+[1, 2, 3]
+>>> print(data1)
+{'a': 1}
+>>> 
+>>> dir(str)
+['__add__', '__class__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getnewargs__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mod__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__rmod__', '__rmul__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'capitalize', 'casefold', 'center', 'count', 'encode', 'endswith', 'expandtabs', 'find', 'format', 'format_map', 'index', 'isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper', 'join', 'ljust', 'lower', 'lstrip', 'maketrans', 'partition', 'removeprefix', 'removesuffix', 'replace', 'rfind', 'rindex', 'rjust', 'rpartition', 'rsplit', 'rstrip', 'split', 'splitlines', 'startswith', 'strip', 'swapcase', 'title', 'translate', 'upper', 'zfill']
+>>> 
+>>> dir(list)
+['__add__', '__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__gt__', '__hash__', '__iadd__', '__imul__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__rmul__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'append', 'clear', 'copy', 'count', 'extend', 'index', 'insert', 'pop', 'remove', 'reverse', 'sort']
+>>> dir(dict)
+['__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__ior__', '__iter__', '__le__', '__len__', '__lt__', '__ne__', '__new__', '__or__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__ror__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'clear', 'copy', 'fromkeys', 'get', 'items', 'keys', 'pop', 'popitem', 'setdefault', 'update', 'values']
+>>> 
+>>> 
+>>> 
+>>> a = 10
+>>> 
+>>> b = a
+>>> 
+>>> 
+>>> b
+10
+>>> id(a)
+139962488128016
+>>> id(b)
+139962488128016
+>>> 
+>>> 
+>>> 
+>>> dir(str)
+['__add__', '__class__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getnewargs__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mod__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__rmod__', '__rmul__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'capitalize', 'casefold', 'center', 'count', 'encode', 'endswith', 'expandtabs', 'find', 'format', 'format_map', 'index', 'isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper', 'join', 'ljust', 'lower', 'lstrip', 'maketrans', 'partition', 'removeprefix', 'removesuffix', 'replace', 'rfind', 'rindex', 'rjust', 'rpartition', 'rsplit', 'rstrip', 'split', 'splitlines', 'startswith', 'strip', 'swapcase', 'title', 'translate', 'upper', 'zfill']
+>>> 
+>>> 
+>>> help(str.upper)
+
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> dir(str)
+['__add__', '__class__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getnewargs__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mod__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__rmod__', '__rmul__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'capitalize', 'casefold', 'center', 'count', 'encode', 'endswith', 'expandtabs', 'find', 'format', 'format_map', 'index', 'isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper', 'join', 'ljust', 'lower', 'lstrip', 'maketrans', 'partition', 'removeprefix', 'removesuffix', 'replace', 'rfind', 'rindex', 'rjust', 'rpartition', 'rsplit', 'rstrip', 'split', 'splitlines', 'startswith', 'strip', 'swapcase', 'title', 'translate', 'upper', 'zfill']
+>>> 
+>>> 
+>>> 
+>>> 
+>>> ping_cmd = "ping {} source {}"
+>>> 
+>>> ping_cmd
+'ping {} source {}'
+>>> 
+>>> "ping {} source {}".format("2.2.2.2", "1.1.1.1")
+'ping 2.2.2.2 source 1.1.1.1'
+>>> 
+>>> 
+>>> "ping {} source {}".format("2.2.2.3", "1.1.1.1")
+'ping 2.2.2.3 source 1.1.1.1'
+>>> 
+>>> "ping {} source {}".format("2.2.2.4", "1.1.1.1")
+'ping 2.2.2.4 source 1.1.1.1'
+>>> 
+>>> 
+>>> 
+>>> "ping {} source {}".format("2.2.2.4", "1.1.1.1")
+'ping 2.2.2.4 source 1.1.1.1'
+>>> 
+>>> 
+>>> dst_ip = "2.2.2.2"
+>>> src_ip = "1.1.1.1"
+>>> 
+>>> ping_cmd = "ping {} source {}"
+>>> 
+>>> 
+>>> ping_cmd.format(dst_ip, src_ip)
+'ping 2.2.2.2 source 1.1.1.1'
+>>> 
+>>> 
+>>> print(ping_cmd.format(dst_ip, src_ip)
+... 
+... 
+KeyboardInterrupt
+>>> 
+>>> print(ping_cmd.format(dst_ip, src_ip))
+ping 2.2.2.2 source 1.1.1.1
+>>> 
+>>> 
+>>> 
+>>> 
+>>> help(str.format)
+
+>>> 
+>>> 
+>>> 
+>>> a = 10
+>>> 
+>>> a.format(1,2)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'int' object has no attribute 'format'
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> 
+>>> vlan_cmd = "vlan {}"
+>>> 
+>>> 
+>>> vlan_id = 10
+>>> 
+>>> 
+>>> 
+>>> vlan_cmd.format(vlan_id)
+'vlan 10'
+>>> 
+>>> 
+>>> 
+>>> 
+>>> dir(str)
+['__add__', '__class__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getnewargs__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mod__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__rmod__', '__rmul__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'capitalize', 'casefold', 'center', 'count', 'encode', 'endswith', 'expandtabs', 'find', 'format', 'format_map', 'index', 'isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper', 'join', 'ljust', 'lower', 'lstrip', 'maketrans', 'partition', 'removeprefix', 'removesuffix', 'replace', 'rfind', 'rindex', 'rjust', 'rpartition', 'rsplit', 'rstrip', 'split', 'splitlines', 'startswith', 'strip', 'swapcase', 'title', 'translate', 'upper', 'zfill']
+>>> 
+>>> 
+>>> device_name = "as-dl-sw1"
+>>> 
+>>> device_name = "As-DL-sw1"
+>>> 
+>>> 
+>>> "as-dl-sw1" == "As-DL-sw1"
+False
+>>> if device_name == "as-dl-sw1":
+...     print("device found")
+... 
+>>> 
+>>> 
+>>> device_name == "as-dl-sw1"
+False
+>>> 
+>>> 
+>>> device_name = "as-dl-sw1"
+>>> 
+>>> if device_name == "as-dl-sw1":
+...     print("device found")
+... 
+device found
+>>> 
+>>> 
+>>> "a" == "A"
+False
+>>> 
+>>> 
+>>> "as-dl-sw1" == "As-DL-sw1"
+False
+>>> 
+>>> if device_name == "as-dl-sw1":
+...     print("device found")
+... 
+device found
+>>> 
+>>> 
+>>> device_name = "As-DL-sw1"
+>>> 
+>>> if device_name == "as-dl-sw1":
+...     print("device found")
+... else:
+...     print("device NOT found")
+... 
+device NOT found
+>>> 
+>>> 
+>>> device_name.upper()
+'AS-DL-SW1'
+>>> 
+>>> device_name.lower()
+'as-dl-sw1'
+>>> 
+>>> device_name
+'As-DL-sw1'
+>>> 
+>>> 
+>>> 
+>>> if device_name.lower() == "as-dl-sw1":
+...     print("device found")
+... else:
+...     print("device NOT found")
+... 
+device found
+>>> 
+>>> 
+>>>     
+>>> if device_name.lower() == "as-dl-sw1":
+...     print("device NOT found")
+... else:
+...     print("Device")
+... 
+device NOT found
+>>> 
+>>> 
+>>> 
+>>> if device_name.lower() == "as-dl-sw1":
+...     print("abc")
+... else:
+...     print("xyz")
+... 
+abc
+>>> 
+>>> 
+>>> 
+>>> 
+>>> if device_name.lower() == "as-dl-sw1":
+... print("xyz")
+  File "<stdin>", line 2
+    print("xyz")
+    ^
+IndentationError: expected an indented block after 'if' statement on line 1
+>>> 
+>>> 
+>>> 
+>>> 
+>>> intf_name = "GigabitEthernet0/1"
+>>> 
+>>> if intf_name == "GIGABITEHTERNET0/1"
+  File "<stdin>", line 1
+    if intf_name == "GIGABITEHTERNET0/1"
+                                        ^
+SyntaxError: expected ':'
+>>> 
+>>> if intf_name == "GIGABITEHTERNET0/1":
+... 
+  File "<stdin>", line 2
+    
+    ^
+IndentationError: expected an indented block after 'if' statement on line 1
+>>> 
+>>> 
+>>> if intf_name == "GIGABITETHERNET0/1":
+...     print("Interface found")
+... else:
+...     print("Interface NOT found")
+... 
+Interface NOT found
+>>> 
+>>> 
+>>> if intf_name.upper() == "GIGABITETHERNET0/1":
+...     print("Interface found")
+... else:
+...     print("Interface NOT found")
+... 
+Interface found
+>>> 
+>>> 
+>>> 
+>>> 
+>>> dir(str)
+['__add__', '__class__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getnewargs__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mod__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__rmod__', '__rmul__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'capitalize', 'casefold', 'center', 'count', 'encode', 'endswith', 'expandtabs', 'find', 'format', 'format_map', 'index', 'isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper', 'join', 'ljust', 'lower', 'lstrip', 'maketrans', 'partition', 'removeprefix', 'removesuffix', 'replace', 'rfind', 'rindex', 'rjust', 'rpartition', 'rsplit', 'rstrip', 'split', 'splitlines', 'startswith', 'strip', 'swapcase', 'title', 'translate', 'upper', 'zfill']
+>>> 
+>>> 
+>>> 
+>>> ip = "10.2.3.4"
+>>> 
+>>> ip.startswith("10.")
+True
+>>> 
+>>> ip.startswith("10")
+True
+>>> 
+>>> ip = "100.2.3.4"
+>>> 
+>>> ip.startswith("10")
+True
+>>> ip.startswith("10.")
+False
+>>> if ip.startswith("10."):
+...     print("CLass A private ip address")
+... elif ip.startswith("192.168."):
+...     print("CLass C private ip address")
+... else:
+...     print("NOT a private ip")
+... 
+
+
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+netg@DESKTOP-EBH0I8A:~/devnet$ python3
+Python 3.10.12 (main, Jul 29 2024, 16:56:48) [GCC 11.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> 
+>>> 
+>>> 
+>>> 10 + 10
+20
+>>> "abc" + "xyz"
+'abcxyz'
+>>> 
+>>> "vlan" + 10
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: can only concatenate str (not "int") to str
+>>> 
+>>> "vlan" + "10"
+'vlan10'
+>>> 
+>>> "vlan" +" "+ "10"
+'vlan 10'
+>>> 
+>>> 10 + 10.5
+20.5
+>>> 
+>>> 
+>>> "10" + "10"
+'1010'
+>>> 
+>>> int("10") + int("10")
+20
+>>> int("v100")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: invalid literal for int() with base 10: 'v100'
+>>> 
+>>> 
+>>> "10.5"
+'10.5'
+>>> 
+>>> 
+>>> float("10.5")
+10.5
+>>> 
+>>> 
+>>> 
+>>> float("10.5") + 100.5
+111.0
+>>> 
+>>> 
+>>> ping_cmd = "ping" + "10.2.3.4"
+>>> 
+>>> ping_cmd
+'ping10.2.3.4'
+>>> 
+>>> ping_cmd = "ping" + " " +"10.2.3.4"
+>>> 
+>>> ping_cmd
+'ping 10.2.3.4'
+>>> 
+>>> 
+>>> ip = "10.2.3.4"
+>>> 
+>>> "ping" + " " + ip
+'ping 10.2.3.4'
+>>> 
+>>> 
+>>> "vlan" + 10
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: can only concatenate str (not "int") to str
+>>> 
+>>> 
+>>> "vlan" + "10"
+'vlan10'
+>>> 
+>>> "vlan" + str(10)
+'vlan10'
+>>> 
+>>> 
+>>> "vlan" + 10
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: can only concatenate str (not "int") to str
+>>> 
+>>> "vlan" + str(10)
+'vlan10'
+>>> 
+>>> num = 10
+>>> 
+>>> "vlan" + num
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: can only concatenate str (not "int") to str
+>>> 
+>>> type(num)
+<class 'int'>
+>>> 
+>>> "vlan" + str(num)
+'vlan10'
+>>> 
+>>> 
+>>> type(num)
+<class 'int'>
+>>> 
+>>> "vlan " + str(num)
+'vlan 10'
+>>> 
+>>> 

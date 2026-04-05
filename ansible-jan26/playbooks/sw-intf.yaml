@@ -1,0 +1,27 @@
+- name: SWITCH INTERFACE INFORMATION
+  hosts: cisco
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: "10 PRINTING ANSIBLE HOSTS"
+      debug:
+        msg: "{{ ansible_password }}"
+
+    - name: "20 GET DEVICE INFO"
+      ios_facts:
+        gather_subset: all
+      register: output
+
+    # - name: DEBUG TO PRINT output
+    #   debug:
+    #     var: output["ansible_facts"]["ansible_net_all_ipv4_addresses"][0]
+
+    - name: SETFACT FOR FOR SWITCH MANAGEMENT IP
+      set_fact:
+        sw_mgmt_ip: "{{ output['ansible_facts']['ansible_net_all_ipv4_addresses'][0] }}"
+        new_var: "{{ output.ansible_facts.ansible_net_image }}"
+
+    - name: DEBUG TO PRINT output
+      debug:
+        msg: "Image = {{ new_var }} mgmtIp = {{ sw_mgmt_ip}}"

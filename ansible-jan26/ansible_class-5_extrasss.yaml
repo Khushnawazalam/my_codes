@@ -1,0 +1,533 @@
+# Ansible Class 5 – Extras (Pre-check ➜ Change ➜ Post-check) – Cisco IOS Resource Modules
+
+This document follows the **same lab format** as earlier exercises, but for Cisco IOS **resource modules**.
+
+Modules covered (Cisco IOS collection):
+- `cisco.ios.ios_l2_interfaces`
+- `cisco.ios.ios_l3_interfaces`
+- `cisco.ios.ios_ping`
+- `cisco.ios.ios_system`
+- `cisco.ios.ios_vlans`
+
+Reference:
+```text
+https://docs.ansible.com/projects/ansible/latest/collections/cisco/ios/index.html
+```
+
+---
+
+## 📁 Folder Structure
+
+```text
+ansible_project/
+├── ansible.cfg
+├── inventory/
+│   └── network.ini
+└── playbooks/
+    ├── ex_ios_l2_interfaces.yaml
+    ├── ex_ios_l3_interfaces.yaml
+    ├── ex_ios_ping.yaml
+    ├── ex_ios_system.yaml
+    ├── ex_ios_vlans.yaml
+    └── tasks/
+        ├── precheck_l2.yaml
+        ├── precheck_l3.yaml
+        ├── precheck_ping.yaml
+        ├── precheck_system.yaml
+        ├── precheck_vlans.yaml
+        └── show_diff_hint.md
+```
+
+> `tasks/` contains reusable pre/post check tasks (same file used twice).
+
+---
+
+## 📦 Inventory (`inventory/network.ini`)
+
+```ini
+################################
+# SWITCHES
+################################
+[switches]
+SW1 ansible_host=192.168.199.202
+SW2 ansible_host=192.168.199.203
+SW3 ansible_host=192.168.199.194
+
+################################
+# ROUTERS
+################################
+[routers]
+R1 ansible_host=192.168.199.198
+R2 ansible_host=192.168.199.195
+R3 ansible_host=192.168.199.191
+
+################################
+# COMMON NETWORK VARIABLES
+################################
+[network:children]
+switches
+routers
+
+[network:vars] # group vars
+ansible_user=netg
+ansible_password=india
+ansible_network_os=cisco.ios.ios
+ansible_connection=network_cli
+ansible_network_os=ios
+```
+
+
+---
+
+## ⚙️ ansible.cfg (Disable pink deprecation warnings)
+
+Create `ansible.cfg` in the project root:
+
+```ini
+[defaults]
+inventory = inventory/network.ini
+deprecation_warnings = False
+host_key_checking = False
+```
+
+---
+
+## 🧠 Output parsing rule (quick)
+
+For `cisco.ios.ios_command`, output is ordered:
+- `stdout_lines[0]` = first command output
+- `stdout_lines[1]` = second command output
+- ...
+
+This lab prints **only what matters** from pre/post checks using `stdout_lines`.
+
+---
+
+# 1) ios_l2_interfaces (Access/Trunk) – PRE ➜ CHANGE ➜ POST
+
+## ✅ Goal
+Change L2 mode/parameters and verify the difference using show commands.
+
+## Pre/Post Check Task: `playbooks/tasks/precheck_l2.yaml`
+
+```yaml
+---
+- name: "10 PRE/POST CHECK - SHOW L2 INTERFACE CONFIG"
+  cisco.ios.ios_command:
+    commands:
+      - show interface switchport | section Name:
+      - show running-config interface GigabitEthernet0/1
+      - show running-config interface GigabitEthernet0/2
+  register: check_out
+```
+
+## Playbook: `playbooks/ex_ios_l2_interfaces.yaml`
+
+```yaml
+---
+- name: IOS L2 INTERFACES - PRECHECK CHANGE POSTCHECK
+  hosts: switches
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: "1010 PRE-CHECK"
+      import_tasks: tasks/precheck_l2.yaml
+    - name: "1020 DISPLAY PRE-CHECK (Gi0/1 + Gi0/2 run-config)"
+      debug:
+        msg: |
+          === PRE Gi0/1 ===
+          {{ check_out.stdout_lines[1] | join('\n') }}
+          === PRE Gi0/2 ===
+          {{ check_out.stdout_lines[2] | join('\n') }}
+
+    - name: "1030 CHANGE - CONFIGURE L2 INTERFACES"
+      cisco.ios.ios_l2_interfaces:
+        config:
+          - name: GigabitEthernet0/1
+            mode: access
+            access:
+              vlan: 10
+          - name: GigabitEthernet0/2
+            mode: trunk
+            trunk:
+              native_vlan: 99
+              allowed_vlans: "10,20,99"
+        state: merged
+      register: l2_out
+
+    - name: "1035 DISPLAY CHANGE COMMANDS"
+      debug:
+        var: l2_out.commands
+
+    - name: "1040 POST-CHECK"
+      import_tasks: tasks/precheck_l2.yaml
+    - name: "1050 DISPLAY POST-CHECK (Gi0/1 + Gi0/2 run-config)"
+      debug:
+        msg: |
+          === POST Gi0/1 ===
+          {{ check_out.stdout_lines[1] | join('\n') }}
+          === POST Gi0/2 ===
+          {{ check_out.stdout_lines[2] | join('\n') }}
+```
+
+## Output (intended / example)
+
+```text
+TASK [1020 DISPLAY PRE-CHECK (Gi0/1 + Gi0/2 run-config)]
+ok: [SW1] => {
+  "msg": "=== PRE Gi0/1 ===\ninterface GigabitEthernet0/1\n ...\n no switchport access vlan 10\n=== PRE Gi0/2 ===\ninterface GigabitEthernet0/2\n ...\n no switchport trunk allowed vlan 10,20,99\n"
+}
+
+TASK [1030 CHANGE - CONFIGURE L2 INTERFACES]
+changed: [SW1]
+changed: [SW2]
+changed: [SW3]
+
+TASK [1035 DISPLAY CHANGE COMMANDS]
+ok: [SW1] => {
+  "l2_out.commands": [
+    "interface GigabitEthernet0/1",
+    "switchport mode access",
+    "switchport access vlan 10",
+    "interface GigabitEthernet0/2",
+    "switchport mode trunk",
+    "switchport trunk native vlan 99",
+    "switchport trunk allowed vlan 10,20,99"
+  ]
+}
+
+TASK [1050 DISPLAY POST-CHECK (Gi0/1 + Gi0/2 run-config)]
+ok: [SW1] => {
+  "msg": "=== POST Gi0/1 ===\ninterface GigabitEthernet0/1\n switchport mode access\n switchport access vlan 10\n=== POST Gi0/2 ===\ninterface GigabitEthernet0/2\n switchport mode trunk\n switchport trunk native vlan 99\n switchport trunk allowed vlan 10,20,99\n"
+}
+```
+
+---
+
+# 2) ios_l3_interfaces (IPv4) – PRE ➜ CHANGE ➜ POST
+
+## ✅ Goal
+Add IPv4 address (L3) and confirm via `show ip interface brief` and interface run-config.
+
+## Pre/Post Check Task: `playbooks/tasks/precheck_l3.yaml`
+
+```yaml
+---
+- name: "10 PRE/POST CHECK - SHOW L3 INTERFACE"
+  cisco.ios.ios_command:
+    commands:
+      - show ip interface brief | include GigabitEthernet0/1
+      - show running-config interface GigabitEthernet0/1
+  register: check_out
+```
+
+## Playbook: `playbooks/ex_ios_l3_interfaces.yaml`
+
+```yaml
+---
+- name: IOS L3 INTERFACES - PRECHECK CHANGE POSTCHECK
+  hosts: switches
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: "2010 PRE-CHECK"
+      import_tasks: tasks/precheck_l3.yaml
+    - name: "2020 DISPLAY PRE-CHECK"
+      debug:
+        msg: |
+          === PRE (show ip int br) ===
+          {{ check_out.stdout_lines[0] | join('\n') }}
+          === PRE (run-config) ===
+          {{ check_out.stdout_lines[1] | join('\n') }}
+
+    - name: "2030 CHANGE - SET IPv4 ON Gi0/1"
+      cisco.ios.ios_l3_interfaces:
+        config:
+          - name: GigabitEthernet0/1
+            ipv4:
+              - address: 172.31.1.1/24
+        state: merged
+      register: l3_out
+
+    - name: "2035 DISPLAY CHANGE COMMANDS"
+      debug:
+        var: l3_out.commands
+
+    - name: "2040 POST-CHECK"
+      import_tasks: tasks/precheck_l3.yaml
+    - name: "2050 DISPLAY POST-CHECK"
+      debug:
+        msg: |
+          === POST (show ip int br) ===
+          {{ check_out.stdout_lines[0] | join('\n') }}
+          === POST (run-config) ===
+          {{ check_out.stdout_lines[1] | join('\n') }}
+```
+
+## Output (intended / example)
+
+```text
+TASK [2020 DISPLAY PRE-CHECK]
+ok: [SW2] => {
+  "msg": "=== PRE (show ip int br) ===\nGigabitEthernet0/1     unassigned      YES unset  up   up\n=== PRE (run-config) ===\ninterface GigabitEthernet0/1\n no ip address\n"
+}
+
+TASK [2030 CHANGE - SET IPv4 ON Gi0/1]
+changed: [SW1]
+changed: [SW2]
+changed: [SW3]
+
+TASK [2050 DISPLAY POST-CHECK]
+ok: [SW2] => {
+  "msg": "=== POST (show ip int br) ===\nGigabitEthernet0/1     172.31.1.1      YES manual up   up\n=== POST (run-config) ===\ninterface GigabitEthernet0/1\n ip address 172.31.1.1 255.255.255.0\n"
+}
+```
+
+---
+
+# 3) ios_ping – PRE ➜ CHANGE ➜ POST
+
+## ✅ Goal
+Run device-side ping, then change something relevant (source interface) and ping again.
+
+> For pure reachability, “change” can be the **source interface** / **VRF** used for ping.
+> The key is: output clearly shows pre vs post.
+
+## Pre/Post Check Task: `playbooks/tasks/precheck_ping.yaml`
+
+```yaml
+---
+- name: "10 PRE/POST CHECK - DEVICE PING"
+  cisco.ios.ios_ping:
+    dest: 192.168.199.1
+    count: 5
+  register: ping_out
+```
+
+## Playbook: `playbooks/ex_ios_ping.yaml`
+
+```yaml
+---
+- name: IOS PING - PRECHECK CHANGE POSTCHECK
+  hosts: switches
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: "3010 PRE-CHECK (ping without source)"
+      import_tasks: tasks/precheck_ping.yaml
+    - name: "3020 DISPLAY PRE-CHECK"
+      debug:
+        msg: "PRE: tx={{ ping_out.packets_tx }} rx={{ ping_out.packets_rx }} loss={{ ping_out.packet_loss }}"
+
+    - name: "3030 CHANGE - PING WITH SOURCE INTERFACE (Gi0/0)"
+      cisco.ios.ios_ping:
+        dest: 192.168.199.1
+        count: 5
+        source: GigabitEthernet0/0
+      register: ping_src_out
+
+    - name: "3040 DISPLAY CHANGE RESULT"
+      debug:
+        msg: "CHANGE: tx={{ ping_src_out.packets_tx }} rx={{ ping_src_out.packets_rx }} loss={{ ping_src_out.packet_loss }}"
+
+    - name: "3050 POST-CHECK (ping again without source)"
+      import_tasks: tasks/precheck_ping.yaml
+    - name: "3060 DISPLAY POST-CHECK"
+      debug:
+        msg: "POST: tx={{ ping_out.packets_tx }} rx={{ ping_out.packets_rx }} loss={{ ping_out.packet_loss }}"
+```
+
+## Output (intended / example)
+
+```text
+TASK [3020 DISPLAY PRE-CHECK]
+ok: [SW1] => {
+  "msg": "PRE: tx=5 rx=5 loss=0%"
+}
+
+TASK [3040 DISPLAY CHANGE RESULT]
+ok: [SW1] => {
+  "msg": "CHANGE: tx=5 rx=5 loss=0%"
+}
+
+TASK [3060 DISPLAY POST-CHECK]
+ok: [SW1] => {
+  "msg": "POST: tx=5 rx=5 loss=0%"
+}
+```
+
+> If a lab environment blocks ping from a source interface, the change output will show rx=0 (that still proves the difference clearly).
+
+---
+
+# 4) ios_system – PRE ➜ CHANGE ➜ POST
+
+## ✅ Goal
+Change hostname / domain / DNS lookup and confirm using running config and show output.
+
+## Pre/Post Check Task: `playbooks/tasks/precheck_system.yaml`
+
+```yaml
+---
+- name: "10 PRE/POST CHECK - SHOW SYSTEM"
+  cisco.ios.ios_command:
+    commands:
+      - show running-config | include ^hostname
+      - show running-config | include ^ip domain-name
+      - show running-config | include ^ip domain-lookup
+  register: check_out
+```
+
+## Playbook: `playbooks/ex_ios_system.yaml`
+
+```yaml
+---
+- name: IOS SYSTEM - PRECHECK CHANGE POSTCHECK
+  hosts: switches
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: "4010 PRE-CHECK"
+      import_tasks: tasks/precheck_system.yaml
+    - name: "4020 DISPLAY PRE-CHECK"
+      debug:
+        msg: |
+          === PRE hostname ===
+          {{ check_out.stdout_lines[0] | join('\n') }}
+          === PRE domain-name ===
+          {{ check_out.stdout_lines[1] | join('\n') }}
+          === PRE domain-lookup ===
+          {{ check_out.stdout_lines[2] | join('\n') }}
+
+    - name: "4030 CHANGE - SET HOSTNAME + DOMAIN + DISABLE LOOKUP"
+      cisco.ios.ios_system:
+        hostname: "SW-LAB"
+        domain_name:
+          - "lab.local"
+        lookup_enabled: false
+        state: merged
+      register: sys_out
+
+    - name: "4035 DISPLAY CHANGE COMMANDS"
+      debug:
+        var: sys_out.commands
+
+    - name: "4040 POST-CHECK"
+      import_tasks: tasks/precheck_system.yaml
+    - name: "4050 DISPLAY POST-CHECK"
+      debug:
+        msg: |
+          === POST hostname ===
+          {{ check_out.stdout_lines[0] | join('\n') }}
+          === POST domain-name ===
+          {{ check_out.stdout_lines[1] | join('\n') }}
+          === POST domain-lookup ===
+          {{ check_out.stdout_lines[2] | join('\n') }}
+```
+
+## Output (intended / example)
+
+```text
+TASK [4020 DISPLAY PRE-CHECK]
+ok: [SW3] => {
+  "msg": "=== PRE hostname ===\nhostname SW3\n=== PRE domain-name ===\n\n=== PRE domain-lookup ===\nip domain-lookup\n"
+}
+
+TASK [4030 CHANGE - SET HOSTNAME + DOMAIN + DISABLE LOOKUP]
+changed: [SW1]
+changed: [SW2]
+changed: [SW3]
+
+TASK [4050 DISPLAY POST-CHECK]
+ok: [SW3] => {
+  "msg": "=== POST hostname ===\nhostname SW-LAB\n=== POST domain-name ===\nip domain-name lab.local\n=== POST domain-lookup ===\nno ip domain-lookup\n"
+}
+```
+
+---
+
+# 5) ios_vlans – PRE ➜ CHANGE ➜ POST
+
+## ✅ Goal
+Create VLANs and verify using `show vlan brief`.
+
+## Pre/Post Check Task: `playbooks/tasks/precheck_vlans.yaml`
+
+```yaml
+---
+- name: "10 PRE/POST CHECK - SHOW VLAN BRIEF"
+  cisco.ios.ios_command:
+    commands:
+      - show vlan brief | include ^10|^20|^99
+  register: check_out
+```
+
+## Playbook: `playbooks/ex_ios_vlans.yaml`
+
+```yaml
+---
+- name: IOS VLANS - PRECHECK CHANGE POSTCHECK
+  hosts: switches
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: "5010 PRE-CHECK"
+      import_tasks: tasks/precheck_vlans.yaml
+    - name: "5020 DISPLAY PRE-CHECK"
+      debug:
+        msg: |
+          === PRE VLANs (10/20/99) ===
+          {{ check_out.stdout_lines[0] | join('\n') }}
+
+    - name: "5030 CHANGE - CREATE VLAN 10, 20, 99"
+      cisco.ios.ios_vlans:
+        config:
+          - vlan_id: 10
+            name: USERS
+          - vlan_id: 20
+            name: SERVERS
+          - vlan_id: 99
+            name: NATIVE
+        state: merged
+      register: vlan_out
+
+    - name: "5035 DISPLAY CHANGE COMMANDS"
+      debug:
+        var: vlan_out.commands
+
+    - name: "5040 POST-CHECK"
+      import_tasks: tasks/precheck_vlans.yaml
+    - name: "5050 DISPLAY POST-CHECK"
+      debug:
+        msg: |
+          === POST VLANs (10/20/99) ===
+          {{ check_out.stdout_lines[0] | join('\n') }}
+```
+
+## Output (intended / example)
+
+```text
+TASK [5020 DISPLAY PRE-CHECK]
+ok: [SW1] => {
+  "msg": "=== PRE VLANs (10/20/99) ===\n\n"
+}
+
+TASK [5030 CHANGE - CREATE VLAN 10, 20, 99]
+changed: [SW1]
+changed: [SW2]
+changed: [SW3]
+
+TASK [5050 DISPLAY POST-CHECK]
+ok: [SW1] => {
+  "msg": "=== POST VLANs (10/20/99) ===\n10   USERS   active\n20   SERVERS active\n99   NATIVE  active\n"
+}
+```
+
+---
+
+🎯 End of Ansible Class 5 – Extras (Pre-check ➜ Change ➜ Post-check)
